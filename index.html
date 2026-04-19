@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon SDE Intern — Complete Prep Guide 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent: #ff9900;
+    --accent2: #ff6600;
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --purple: #a78bfa;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #1e293b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    padding: 60px 24px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #0a0e17 0%, #1a1040 50%, #0a0e17 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,153,0,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(59,130,246,0.06) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-30px, 20px); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), #fff, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    position: relative;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .tab {
+    padding: 14px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.25s;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-content { display: none; padding: 32px 24px; max-width: 900px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .badge-orange { background: rgba(255,153,0,0.15); color: var(--accent); }
+  .badge-green { background: rgba(34,197,94,0.15); color: var(--green); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .badge-purple { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-cyan { background: rgba(6,182,212,0.15); color: var(--cyan); }
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 28px 0 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+
+  .card:hover { border-color: rgba(255,153,0,0.3); }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .num-orange { background: rgba(255,153,0,0.2); color: var(--accent); }
+  .num-green { background: rgba(34,197,94,0.2); color: var(--green); }
+  .num-blue { background: rgba(59,130,246,0.2); color: var(--blue); }
+  .num-purple { background: rgba(167,139,250,0.2); color: var(--purple); }
+
+  .qa-q {
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+
+  .qa-a {
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .qa-a strong { color: #fff; }
+
+  pre {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #c9d1d9;
+  }
+
+  .keyword { color: #ff7b72; }
+  .type { color: #79c0ff; }
+  .str { color: #a5d6ff; }
+  .comment { color: #8b949e; font-style: italic; }
+  .num-lit { color: #79c0ff; }
+  .fn { color: #d2a8ff; }
+
+  .star-label {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+
+  .star-s { background: rgba(59,130,246,0.2); color: var(--blue); }
+  .star-t { background: rgba(167,139,250,0.2); color: var(--purple); }
+  .star-a { background: rgba(255,153,0,0.2); color: var(--accent); }
+  .star-r { background: rgba(34,197,94,0.2); color: var(--green); }
+
+  .star-text {
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  .lp-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(255,153,0,0.12);
+    color: var(--accent);
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .tip-box {
+    background: rgba(255,153,0,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.9rem;
+  }
+
+  .tip-box strong { color: var(--accent); }
+
+  .complexity {
+    display: inline-flex;
+    gap: 12px;
+    padding: 6px 14px;
+    background: rgba(6,182,212,0.08);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    margin: 8px 0;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  @media (max-width: 600px) {
+    .tabs { padding: 0 12px; }
+    .tab { padding: 12px 14px; font-size: 0.82rem; }
+    .tab-content { padding: 24px 16px; }
+    .card { padding: 18px; }
+    pre { font-size: 0.75rem; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Amazon SDE Intern Prep 2026</h1>
+  <p>Gen AI Theory • Coding Solutions • STAR Stories for Freshers</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('genai')">🤖 Gen AI Theory</button>
+  <button class="tab" onclick="showTab('coding')">💻 Coding Solutions</button>
+  <button class="tab" onclick="showTab('star')">⭐ STAR Stories</button>
+  <button class="tab" onclick="showTab('tips')">🎯 Pro Tips</button>
+</div>
+
+<!-- ========== GEN AI TAB ========== -->
+<div id="genai" class="tab-content active">
+  <span class="section-badge badge-orange">SECTION 1</span>
+  <h2>Generative AI Theory Questions & Answers</h2>
+  <p style="color:var(--muted); margin-bottom:24px;">Amazon has started asking Gen AI theory alongside DSA in 2026 SDE intern interviews. Here are the most likely questions with crisp answers.</p>
+
+  <div class="card">
+    <div class="qa-q">Q1. What is Generative AI? How is it different from Traditional ML?</div>
+    <div class="qa-a">
+      <strong>Traditional ML</strong> learns patterns to classify or predict from existing data (e.g., spam detection, price prediction). It outputs a label or number.<br><br>
+      <strong>Generative AI</strong> creates new content — text, images, code, audio — that didn't exist before. It learns the underlying distribution of training data and samples from it.<br><br>
+      <strong>Key difference:</strong> Traditional ML is <em>discriminative</em> (draws decision boundaries), while Gen AI is <em>generative</em> (models data distribution to produce new samples). Example: A spam classifier vs ChatGPT writing an email.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q2. What is a Large Language Model (LLM)?</div>
+    <div class="qa-a">
+      An LLM is a deep learning model (usually Transformer-based) trained on massive text corpora using <strong>next-token prediction</strong>. Given a sequence of words, it predicts the most probable next word. Examples: GPT-4, Claude, Gemini, LLaMA.<br><br>
+      <strong>Key properties:</strong> They have billions of parameters, understand context through self-attention, can perform multiple tasks (translation, summarization, coding) without task-specific training, and exhibit "emergent abilities" at scale (reasoning, chain-of-thought).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q3. What is the Transformer architecture?</div>
+    <div class="qa-a">
+      Introduced in the "Attention Is All You Need" paper (2017). The key innovation is the <strong>Self-Attention Mechanism</strong> — it lets the model weigh the importance of every word relative to every other word in the input, <em>simultaneously</em> (parallel, not sequential like RNNs).<br><br>
+      <strong>Components:</strong><br>
+      • <strong>Encoder</strong> — processes input and builds contextual representations (used in BERT)<br>
+      • <strong>Decoder</strong> — generates output token by token (used in GPT)<br>
+      • <strong>Multi-Head Attention</strong> — runs multiple attention computations in parallel to capture different relationships<br>
+      • <strong>Positional Encoding</strong> — adds position information since attention is order-agnostic<br><br>
+      <strong>Why it matters:</strong> Parallel processing → much faster training than RNNs. Self-attention scales quadratically with sequence length (O(n²)), which is a key bottleneck for long contexts.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q4. What are Tokens and Embeddings?</div>
+    <div class="qa-a">
+      <strong>Tokens</strong> are the smallest units of input/output for an LLM. A token can be a word ("hello"), sub-word ("ing"), or punctuation. The sentence "I love coding" might be 3-4 tokens.<br><br>
+      <strong>Embeddings</strong> are dense vector representations of tokens. Words with similar meanings have vectors that are close in the embedding space. Classic example: king − man + woman ≈ queen. The model uses embeddings to compute similarity and generate coherent outputs.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q5. What is Prompt Engineering?</div>
+    <div class="qa-a">
+      The technique of designing structured inputs (prompts) to guide an LLM toward desired outputs without modifying the model itself.<br><br>
+      <strong>Key techniques:</strong><br>
+      • <strong>Zero-shot</strong> — Ask directly: "Translate this to French: ..."<br>
+      • <strong>Few-shot</strong> — Provide examples in the prompt before asking<br>
+      • <strong>Chain-of-Thought (CoT)</strong> — Ask the model to "think step by step" for better reasoning<br>
+      • <strong>Role prompting</strong> — "You are a senior Java developer. Review this code..."<br><br>
+      It's the simplest way to customize model behavior — no training required.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q6. What is RAG (Retrieval-Augmented Generation)?</div>
+    <div class="qa-a">
+      RAG combines an LLM with an external knowledge retrieval system. Instead of relying solely on pre-trained knowledge (which has a cutoff date and can hallucinate), RAG <strong>retrieves relevant documents</strong> and feeds them as context to the LLM.<br><br>
+      <strong>How it works:</strong><br>
+      1. User asks a query<br>
+      2. Query is converted to a vector embedding<br>
+      3. Similar documents are retrieved from a <strong>vector database</strong> (e.g., Pinecone, FAISS)<br>
+      4. Retrieved documents + query are sent to the LLM<br>
+      5. LLM generates an answer grounded in the retrieved context<br><br>
+      <strong>Why use RAG over fine-tuning?</strong> RAG is better when you need up-to-date facts, domain-specific knowledge (company docs), or citation of sources. Fine-tuning is better when you need the model to learn a new behavior, language, or output format.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q7. What is Hallucination in LLMs? How to reduce it?</div>
+    <div class="qa-a">
+      Hallucination is when an LLM generates confident but factually incorrect information. It happens because the model generates statistically probable tokens, not verified facts.<br><br>
+      <strong>Mitigation strategies:</strong><br>
+      • <strong>RAG</strong> — Ground answers in retrieved documents<br>
+      • <strong>Lower temperature</strong> — Reduce randomness in generation<br>
+      • <strong>Guardrails</strong> — Add safety filters and fact-checking layers<br>
+      • <strong>Fine-tuning</strong> — Train on domain-specific verified data<br>
+      • <strong>Self-consistency</strong> — Generate multiple answers and pick the most consistent one
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q8. What is Fine-Tuning? How is it different from RAG?</div>
+    <div class="qa-a">
+      <strong>Fine-tuning</strong> takes a pre-trained model and trains it further on a smaller, task-specific dataset. It permanently modifies the model's weights.<br><br>
+      <strong>When to use which:</strong><br>
+      • <strong>RAG</strong> → Need real-time/updated data, need citations, data changes frequently<br>
+      • <strong>Fine-tuning</strong> → Need new behavior/style, domain-specific language, consistent output format<br>
+      • <strong>Both together</strong> → Fine-tune for style + RAG for facts (best of both worlds)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q9. What is a Vector Database?</div>
+    <div class="qa-a">
+      A specialized database designed to store and search high-dimensional vector embeddings efficiently. It enables <strong>similarity search</strong> — finding the closest vectors to a query vector.<br><br>
+      <strong>Examples:</strong> Pinecone, Weaviate, ChromaDB, FAISS, pgvector<br><br>
+      <strong>Used in RAG pipelines</strong> — documents are chunked, embedded, stored in a vector DB, and retrieved based on semantic similarity to the user's query.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qa-q">Q10. What is Temperature in LLMs?</div>
+    <div class="qa-a">
+      Temperature controls the randomness of the model's output. It's applied to the probability distribution over the next token.<br><br>
+      • <strong>Temperature = 0</strong> → Deterministic, always picks the highest probability token. Best for factual/code tasks.<br>
+      • <strong>Temperature = 1</strong> → Default, balanced creativity and coherence.<br>
+      • <strong>Temperature > 1</strong> → More random/creative, higher chance of unexpected or incoherent outputs.<br><br>
+      <strong>Analogy:</strong> Low temperature = following GPS exactly. High temperature = exploring side roads.
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Interview Tip:</strong> For an SDE intern, they won't go deep into math. Focus on understanding WHAT each concept does and WHY it matters. Use analogies — interviewers love when you simplify complex ideas.
+  </div>
+</div>
+
+<!-- ========== CODING TAB ========== -->
+<div id="coding" class="tab-content">
+  <span class="section-badge badge-green">SECTION 2</span>
+  <h2>Coding Solutions — Most Asked Problems</h2>
+  <p style="color:var(--muted); margin-bottom:24px;">Complete Java solutions with explanations for the exact patterns asked in Amazon SDE intern interviews.</p>
+
+  <!-- Problem 1 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">1</span> Search in Rotated Sorted Array</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Asked in Amazon SDE Intern interview (India, 2025). LeetCode #33, Medium.</p>
+    <div class="complexity">Time: O(log n) &nbsp;|&nbsp; Space: O(1)</div>
+    <pre><span class="keyword">public int</span> <span class="fn">search</span>(<span class="type">int</span>[] nums, <span class="type">int</span> target) {
+    <span class="type">int</span> left = <span class="num-lit">0</span>, right = nums.length - <span class="num-lit">1</span>;
+
+    <span class="keyword">while</span> (left <= right) {
+        <span class="type">int</span> mid = left + (right - left) / <span class="num-lit">2</span>;
+
+        <span class="keyword">if</span> (nums[mid] == target) <span class="keyword">return</span> mid;
+
+        <span class="comment">// Left half is sorted</span>
+        <span class="keyword">if</span> (nums[left] <= nums[mid]) {
+            <span class="keyword">if</span> (target >= nums[left] && target < nums[mid])
+                right = mid - <span class="num-lit">1</span>;
+            <span class="keyword">else</span>
+                left = mid + <span class="num-lit">1</span>;
+        }
+        <span class="comment">// Right half is sorted</span>
+        <span class="keyword">else</span> {
+            <span class="keyword">if</span> (target > nums[mid] && target <= nums[right])
+                left = mid + <span class="num-lit">1</span>;
+            <span class="keyword">else</span>
+                right = mid - <span class="num-lit">1</span>;
+        }
+    }
+    <span class="keyword">return</span> -<span class="num-lit">1</span>;
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> In a rotated sorted array, one half is always sorted. Find which half is sorted → check if target lies in that half → eliminate the other half. Classic modified binary search.</div>
+  </div>
+
+  <!-- Problem 2 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">2</span> Lowest Common Ancestor of Binary Tree</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Asked in Amazon SDE Intern interview (India, 2025). LeetCode #236, Medium.</p>
+    <div class="complexity">Time: O(n) &nbsp;|&nbsp; Space: O(h) — h = height</div>
+    <pre><span class="keyword">public</span> TreeNode <span class="fn">lowestCommonAncestor</span>(TreeNode root, TreeNode p, TreeNode q) {
+    <span class="comment">// Base case: hit null or found one of the targets</span>
+    <span class="keyword">if</span> (root == <span class="keyword">null</span> || root == p || root == q)
+        <span class="keyword">return</span> root;
+
+    TreeNode left = <span class="fn">lowestCommonAncestor</span>(root.left, p, q);
+    TreeNode right = <span class="fn">lowestCommonAncestor</span>(root.right, p, q);
+
+    <span class="comment">// If both sides returned non-null, root is the LCA</span>
+    <span class="keyword">if</span> (left != <span class="keyword">null</span> && right != <span class="keyword">null</span>)
+        <span class="keyword">return</span> root;
+
+    <span class="comment">// Otherwise, return whichever side found something</span>
+    <span class="keyword">return</span> left != <span class="keyword">null</span> ? left : right;
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> Recursively search both subtrees. If p and q are on different sides of a node, that node is the LCA. If both are on the same side, the LCA is deeper in that subtree.</div>
+  </div>
+
+  <!-- Problem 3 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">3</span> Number of Islands (BFS/DFS on Grid)</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Frequently asked in OA — grid pathfinding / delivery robot. LeetCode #200, Medium.</p>
+    <div class="complexity">Time: O(m × n) &nbsp;|&nbsp; Space: O(m × n)</div>
+    <pre><span class="keyword">public int</span> <span class="fn">numIslands</span>(<span class="type">char</span>[][] grid) {
+    <span class="type">int</span> count = <span class="num-lit">0</span>;
+    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="num-lit">0</span>; i < grid.length; i++) {
+        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="num-lit">0</span>; j < grid[<span class="num-lit">0</span>].length; j++) {
+            <span class="keyword">if</span> (grid[i][j] == <span class="str">'1'</span>) {
+                count++;
+                <span class="fn">dfs</span>(grid, i, j);
+            }
+        }
+    }
+    <span class="keyword">return</span> count;
+}
+
+<span class="keyword">private void</span> <span class="fn">dfs</span>(<span class="type">char</span>[][] grid, <span class="type">int</span> i, <span class="type">int</span> j) {
+    <span class="keyword">if</span> (i < <span class="num-lit">0</span> || i >= grid.length || j < <span class="num-lit">0</span> ||
+        j >= grid[<span class="num-lit">0</span>].length || grid[i][j] == <span class="str">'0'</span>)
+        <span class="keyword">return</span>;
+
+    grid[i][j] = <span class="str">'0'</span>; <span class="comment">// mark visited</span>
+    <span class="fn">dfs</span>(grid, i + <span class="num-lit">1</span>, j);
+    <span class="fn">dfs</span>(grid, i - <span class="num-lit">1</span>, j);
+    <span class="fn">dfs</span>(grid, i, j + <span class="num-lit">1</span>);
+    <span class="fn">dfs</span>(grid, i, j - <span class="num-lit">1</span>);
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> Treat the grid as a graph. For each unvisited land cell, start a DFS/BFS to mark all connected land cells. Each new DFS trigger = new island. Amazon often frames this as "delivery zones" or "warehouse clusters".</div>
+  </div>
+
+  <!-- Problem 4 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">4</span> Partition DP — Palindrome Partitioning II</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Partition DP was directly asked in Bengaluru March 2026 interview. LeetCode #132, Hard.</p>
+    <div class="complexity">Time: O(n²) &nbsp;|&nbsp; Space: O(n²)</div>
+    <pre><span class="keyword">public int</span> <span class="fn">minCut</span>(String s) {
+    <span class="type">int</span> n = s.length();
+    <span class="type">boolean</span>[][] isPalin = <span class="keyword">new</span> <span class="type">boolean</span>[n][n];
+    <span class="type">int</span>[] dp = <span class="keyword">new</span> <span class="type">int</span>[n];
+
+    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="num-lit">0</span>; i < n; i++) {
+        dp[i] = i; <span class="comment">// worst case: cut before every char</span>
+        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="num-lit">0</span>; j <= i; j++) {
+            <span class="keyword">if</span> (s.charAt(i) == s.charAt(j) &&
+                (i - j <= <span class="num-lit">2</span> || isPalin[j + <span class="num-lit">1</span>][i - <span class="num-lit">1</span>])) {
+                isPalin[j][i] = <span class="keyword">true</span>;
+                dp[i] = (j == <span class="num-lit">0</span>) ? <span class="num-lit">0</span> : Math.min(dp[i], dp[j - <span class="num-lit">1</span>] + <span class="num-lit">1</span>);
+            }
+        }
+    }
+    <span class="keyword">return</span> dp[n - <span class="num-lit">1</span>];
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> dp[i] = minimum cuts needed for s[0..i]. For each position i, check all possible last palindromic segments ending at i. If s[j..i] is a palindrome, dp[i] = min(dp[i], dp[j-1] + 1). Build a palindrome lookup table alongside.</div>
+  </div>
+
+  <!-- Problem 5 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">5</span> Merge Intervals</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">OA pattern: "merge overlapping meeting time intervals." LeetCode #56, Medium.</p>
+    <div class="complexity">Time: O(n log n) &nbsp;|&nbsp; Space: O(n)</div>
+    <pre><span class="keyword">public int</span>[][] <span class="fn">merge</span>(<span class="type">int</span>[][] intervals) {
+    Arrays.sort(intervals, (a, b) -> a[<span class="num-lit">0</span>] - b[<span class="num-lit">0</span>]);
+    List&lt;<span class="type">int</span>[]&gt; result = <span class="keyword">new</span> ArrayList&lt;&gt;();
+
+    <span class="keyword">for</span> (<span class="type">int</span>[] interval : intervals) {
+        <span class="comment">// If result is empty OR no overlap</span>
+        <span class="keyword">if</span> (result.isEmpty() ||
+            result.get(result.size() - <span class="num-lit">1</span>)[<span class="num-lit">1</span>] < interval[<span class="num-lit">0</span>]) {
+            result.add(interval);
+        } <span class="keyword">else</span> {
+            <span class="comment">// Merge: extend the end</span>
+            result.get(result.size() - <span class="num-lit">1</span>)[<span class="num-lit">1</span>] =
+                Math.max(result.get(result.size() - <span class="num-lit">1</span>)[<span class="num-lit">1</span>], interval[<span class="num-lit">1</span>]);
+        }
+    }
+    <span class="keyword">return</span> result.toArray(<span class="keyword">new</span> <span class="type">int</span>[result.size()][]);
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> Sort by start time. Then iterate — if current interval overlaps with the last merged one, extend the end. Otherwise, add as a new interval. Amazon frames this as "scheduling warehouse shifts" or "server maintenance windows".</div>
+  </div>
+
+  <!-- Problem 6 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">6</span> Two Sum (HashMap)</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Classic warm-up / OA first question. LeetCode #1, Easy.</p>
+    <div class="complexity">Time: O(n) &nbsp;|&nbsp; Space: O(n)</div>
+    <pre><span class="keyword">public int</span>[] <span class="fn">twoSum</span>(<span class="type">int</span>[] nums, <span class="type">int</span> target) {
+    Map&lt;Integer, Integer&gt; map = <span class="keyword">new</span> HashMap&lt;&gt;();
+
+    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="num-lit">0</span>; i < nums.length; i++) {
+        <span class="type">int</span> complement = target - nums[i];
+        <span class="keyword">if</span> (map.containsKey(complement))
+            <span class="keyword">return new</span> <span class="type">int</span>[]{map.get(complement), i};
+        map.put(nums[i], i);
+    }
+    <span class="keyword">return new</span> <span class="type">int</span>[]{};
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> For each number, check if its complement (target - num) exists in the map. Single pass. Amazon often wraps this as "find two items in an inventory whose prices sum to a budget".</div>
+  </div>
+
+  <!-- Problem 7 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">7</span> BST In-Order Traversal (Sorted Array)</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Directly asked: "Given a complete BST, return sorted array." LeetCode #94, Easy.</p>
+    <div class="complexity">Time: O(n) &nbsp;|&nbsp; Space: O(n)</div>
+    <pre><span class="keyword">public</span> List&lt;Integer&gt; <span class="fn">inorderTraversal</span>(TreeNode root) {
+    List&lt;Integer&gt; result = <span class="keyword">new</span> ArrayList&lt;&gt;();
+    <span class="fn">inorder</span>(root, result);
+    <span class="keyword">return</span> result;
+}
+
+<span class="keyword">private void</span> <span class="fn">inorder</span>(TreeNode node, List&lt;Integer&gt; result) {
+    <span class="keyword">if</span> (node == <span class="keyword">null</span>) <span class="keyword">return</span>;
+    <span class="fn">inorder</span>(node.left, result);
+    result.add(node.val);        <span class="comment">// Left → Root → Right = sorted!</span>
+    <span class="fn">inorder</span>(node.right, result);
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> In-order traversal of a BST always visits nodes in ascending sorted order (Left → Root → Right). This is a fundamental BST property — know it cold.</div>
+  </div>
+
+  <!-- Problem 8 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-green">8</span> Word Break (DP)</div>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:4px;">Amazon VO reported: "Morse Code and Word Break." LeetCode #139, Medium.</p>
+    <div class="complexity">Time: O(n² × k) &nbsp;|&nbsp; Space: O(n)</div>
+    <pre><span class="keyword">public boolean</span> <span class="fn">wordBreak</span>(String s, List&lt;String&gt; wordDict) {
+    Set&lt;String&gt; words = <span class="keyword">new</span> HashSet&lt;&gt;(wordDict);
+    <span class="type">boolean</span>[] dp = <span class="keyword">new</span> <span class="type">boolean</span>[s.length() + <span class="num-lit">1</span>];
+    dp[<span class="num-lit">0</span>] = <span class="keyword">true</span>; <span class="comment">// empty string is valid</span>
+
+    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="num-lit">1</span>; i <= s.length(); i++) {
+        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="num-lit">0</span>; j < i; j++) {
+            <span class="keyword">if</span> (dp[j] && words.contains(s.substring(j, i))) {
+                dp[i] = <span class="keyword">true</span>;
+                <span class="keyword">break</span>;
+            }
+        }
+    }
+    <span class="keyword">return</span> dp[s.length()];
+}</pre>
+    <div class="qa-a"><strong>Key Idea:</strong> dp[i] = true if s[0..i-1] can be segmented using dictionary words. For each position i, try all possible last words ending at i. If the remaining prefix is also valid (dp[j] = true), then dp[i] = true.</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 During Interview:</strong> Always start by clarifying edge cases → explain brute force → analyze its complexity → propose optimal approach → code it → dry run with an example → state final time/space complexity. This process matters as much as the solution.
+  </div>
+</div>
+
+<!-- ========== STAR TAB ========== -->
+<div id="star" class="tab-content">
+  <span class="section-badge badge-blue">SECTION 3</span>
+  <h2>STAR Stories for Freshers / College Students</h2>
+  <p style="color:var(--muted); margin-bottom:24px;">Realistic stories a fresher can adapt from college projects, hackathons, and group work. Each maps to Amazon's top Leadership Principles.</p>
+
+  <!-- Story 1 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">1</span> "Tell me about a time you worked under a tight deadline"</div>
+    <span class="lp-tag">Deliver Results</span>
+    <span class="lp-tag">Bias for Action</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">In my final semester, our team of 4 had to build an E-Commerce web application as our capstone project. Two weeks before the submission deadline, one teammate dropped the course, and we lost the person responsible for the entire backend API.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">I needed to take ownership of the backend — designing the REST APIs, database schema, and integrating it with the frontend — while still completing my own frontend and deployment responsibilities, all within 14 days.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">I immediately broke down the remaining backend work into daily milestones and created a shared task board. I spent the first 2 days designing the database schema and API contracts so the frontend team could mock the endpoints and continue working in parallel. I used Spring Boot to build the APIs since I was most comfortable with Java. I worked late nights but made sure to push code daily and run integration tests every evening so issues were caught early. When I hit a blocker on payment gateway integration, I reached out to a senior student who had done something similar and got unblocked within a day rather than spending 3 days figuring it out alone.</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">We submitted on time with all features working. Our project scored 92/100 — the second highest in the class. The professor specifically appreciated the clean API documentation I created. I learned that breaking a large problem into daily deliverables and not being afraid to ask for help are keys to delivering under pressure.</div>
+  </div>
+
+  <!-- Story 2 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">2</span> "Tell me about a time you went above and beyond"</div>
+    <span class="lp-tag">Customer Obsession</span>
+    <span class="lp-tag">Ownership</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">During a college hackathon, my team built a campus event discovery app. After the hackathon demo, several students who tested the app complained that the search was returning irrelevant results — events from other departments kept showing up when they searched for their own department's events.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">The hackathon was over, so technically we had no obligation to fix it. But I felt responsible since users were actually trying to use the app, and the poor search experience would make them abandon it.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">I spent the following weekend redesigning the search logic. The original implementation was doing a simple string match on event titles. I added department-based filtering as a primary filter, implemented a weighted scoring system that prioritized exact matches, and added a "relevance sort" option alongside the date sort. I also reached out to 5 of the students who had complained, showed them the updated version, and asked for feedback before pushing it to everyone.</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">Search relevance complaints dropped to zero. The app went from 40 users during the hackathon to 200+ daily active users in our college. The Dean of Student Affairs noticed it and asked us to present it to the college IT team. I learned that treating users as real customers — even in a college project — and iterating based on their feedback can turn a hackathon project into something genuinely useful.</div>
+  </div>
+
+  <!-- Story 3 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">3</span> "Tell me about a time you disagreed with a teammate"</div>
+    <span class="lp-tag">Earn Trust</span>
+    <span class="lp-tag">Have Backbone; Disagree and Commit</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">In a group project for our Database Systems course, my teammate insisted on using MongoDB for our library management system. He argued it would be faster to develop and more flexible. I believed PostgreSQL was the right choice because our data was highly relational — books, authors, borrowers, and transactions all had strong relationships.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">I needed to convince my teammate without making it feel like I was dismissing his opinion, while ensuring we made the technically sound choice that would hold up during the professor's evaluation.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">Instead of arguing theoretically, I spent an evening creating two small prototypes — one with MongoDB and one with PostgreSQL — for the "borrow a book" workflow. I showed that the MongoDB version required duplicate data and complex aggregation pipelines for a simple "show all books borrowed by a user with author details" query, while the SQL version was a clean 3-table JOIN. I presented both to my teammate objectively, saying "Here's what I found — what do you think?" rather than "I told you so."</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">He agreed that PostgreSQL was the better fit after seeing the evidence. We completed the project efficiently, and during the viva, when the professor asked why we chose PostgreSQL, my teammate confidently explained the rationale because he genuinely understood it. I learned that showing evidence is more persuasive than winning arguments, and that respecting someone's viewpoint while presenting data builds trust.</div>
+  </div>
+
+  <!-- Story 4 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">4</span> "Tell me about a time you had to learn something new quickly"</div>
+    <span class="lp-tag">Learn and Be Curious</span>
+    <span class="lp-tag">Dive Deep</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">For my minor project in 3rd year, I volunteered to build a real-time chat feature for our college forum app. The requirement was that messages should appear instantly without page refresh. I had never worked with WebSockets or any real-time technology before — all my experience was with REST APIs.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">I had to learn WebSocket concepts, implement them in our Node.js backend using Socket.io, and integrate with the React frontend — all within 3 weeks alongside my regular coursework.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">I structured my learning instead of randomly watching tutorials. Day 1-2: I read the official Socket.io docs and understood the event-driven model. Day 3-4: I built a standalone minimal chat app with just 2 files to solidify the basics. Day 5-10: I integrated it into our actual project, handling edge cases like reconnection, message ordering, and user presence indicators. When I hit a tricky bug where messages were duplicating on reconnect, I dug into the Socket.io GitHub issues and found it was a known issue with event listener cleanup — fixing it taught me more about the library internals than any tutorial.</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">The real-time chat worked flawlessly in the demo. My professor used it as an example for the next batch. More importantly, the systematic learning approach — docs first, minimal prototype, then real integration — became my go-to framework for learning any new technology quickly.</div>
+  </div>
+
+  <!-- Story 5 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">5</span> "Tell me about a time you used data to make a decision"</div>
+    <span class="lp-tag">Dive Deep</span>
+    <span class="lp-tag">Insist on Highest Standards</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">I was leading the tech team for our college's annual tech fest website. After launch, we noticed that registrations were lower than expected — only 120 sign-ups in the first week versus our target of 500. The team assumed the website was fine and blamed poor marketing.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">Before accepting that assumption, I wanted to verify whether the website itself was causing drop-offs. I needed to analyze user behavior data and identify the real bottleneck.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">I added Google Analytics event tracking to every step of the registration flow. After 3 days of data, I found that 68% of users were dropping off at the registration form — not at the landing page. Digging deeper, I found 2 issues: the form had 12 fields (too many for mobile users, who were 80% of traffic), and the "college name" dropdown had 400+ entries with no search functionality. I reduced the form to 5 essential fields, added auto-complete to the college dropdown, and moved optional fields to a post-registration profile page.</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">Registration completion rate jumped from 32% to 78% within a week. We hit 600 registrations by the end of week 3 — exceeding our target by 20%. I learned that assumptions should always be validated with data, and that small UX improvements can have outsized impact on conversion.</div>
+  </div>
+
+  <!-- Story 6 -->
+  <div class="card">
+    <div class="card-title"><span class="num num-blue">6</span> "Tell me about a time you used Gen AI in a project"</div>
+    <span class="lp-tag">Invent and Simplify</span>
+    <span class="lp-tag">Learn and Be Curious</span>
+
+    <h3><span class="star-label star-s">SITUATION</span></h3>
+    <div class="star-text">For a course project, our team was tasked with building a "smart study assistant" that could help students understand their lecture PDFs better. The traditional approach would have been keyword search, but I proposed using an LLM-based approach with RAG to give contextual answers.</div>
+
+    <h3><span class="star-label star-t">TASK</span></h3>
+    <div class="star-text">I needed to design and build a system where students could upload their lecture PDFs and ask questions, getting accurate answers grounded in the uploaded content — not generic internet knowledge.</div>
+
+    <h3><span class="star-label star-a">ACTION</span></h3>
+    <div class="star-text">I built a RAG pipeline: used PyPDF to extract text from uploaded PDFs, chunked the text into 500-token segments with overlap, generated embeddings using a free sentence-transformer model, stored them in ChromaDB (a lightweight vector database), and connected the retrieval to OpenAI's API for answer generation. The key challenge was ensuring the model didn't hallucinate — I added a confidence threshold: if the retrieved chunks had low similarity scores, the system would respond "I don't have enough information in your notes to answer this" instead of guessing. I also displayed the source chunks alongside the answer so students could verify.</div>
+
+    <h3><span class="star-label star-r">RESULT</span></h3>
+    <div class="star-text">We tested with 3 different subjects' notes and the system answered 85% of questions accurately with proper source citations. The professor was impressed enough to suggest we present it at the department's innovation showcase. I gained hands-on understanding of embeddings, vector search, and the practical challenges of building reliable AI systems — especially the importance of grounding responses in retrieved context to prevent hallucination.</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 STAR Tips for Freshers:</strong><br>
+    • Use "I" not "We" — Amazon wants YOUR contribution<br>
+    • Quantify results wherever possible (%, counts, time saved)<br>
+    • Each answer should be 2-3 minutes, not longer<br>
+    • Prepare 8-10 stories total, each can be repurposed for multiple LPs<br>
+    • College projects, hackathons, club leadership, personal projects ALL count<br>
+    • If you haven't experienced something, say so honestly — don't fabricate
+  </div>
+</div>
+
+<!-- ========== TIPS TAB ========== -->
+<div id="tips" class="tab-content">
+  <span class="section-badge badge-purple">SECTION 4</span>
+  <h2>Pro Tips & Interview Day Strategy</h2>
+
+  <div class="card">
+    <div class="card-title"><span class="num num-purple">📋</span> OA Strategy</div>
+    <div class="qa-a">
+      • Solve Question 1 (easier) in <strong>20-25 minutes</strong> to leave ample time for Q2<br>
+      • Q1 topics: Arrays, Strings, Sliding Window, HashMap, Greedy<br>
+      • Q2 topics: DP, Graphs (BFS/DFS), Trees, Heaps — this is the differentiator<br>
+      • MCQs cover OS, DBMS, Networks, Linux — quick revision of basics is enough<br>
+      • Behavioral section in OA: pick responses that align with Amazon LPs (Customer Obsession, Ownership, Bias for Action)<br>
+      • Even if you can't solve Q2 fully, partial solutions with correct approach score points
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num num-purple">🎤</span> Virtual Onsite Strategy</div>
+    <div class="qa-a">
+      • Each round = <strong>~30 min behavioral + ~25 min coding</strong><br>
+      • Behavioral portion is scored just as heavily as coding<br>
+      • Interviewers ask detailed follow-up questions — prepare depth, not just breadth<br>
+      • For coding: think aloud, ask clarifying questions, discuss brute force first<br>
+      • Always dry-run your solution with an example before saying "done"<br>
+      • State time and space complexity explicitly — they expect it
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num num-purple">📚</span> LeetCode Focus List (Top 20)</div>
+    <div class="qa-a">
+      <strong>Arrays/Strings:</strong> Two Sum, Merge Intervals, Product of Array Except Self, Longest Substring Without Repeating Characters<br><br>
+      <strong>Binary Search:</strong> Search in Rotated Sorted Array, Find Peak Element, Capacity to Ship Packages Within D Days<br><br>
+      <strong>Trees:</strong> LCA of Binary Tree, Validate BST, Binary Tree Level Order Traversal, BST Iterator<br><br>
+      <strong>Graphs:</strong> Number of Islands, Course Schedule (Topological Sort), Shortest Path in Binary Matrix<br><br>
+      <strong>DP:</strong> Word Break, Coin Change, Palindrome Partitioning II, House Robber<br><br>
+      <strong>Heap/Stack:</strong> Top K Frequent Elements, Min Stack, Next Greater Element
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num num-purple">🧠</span> Gen AI Quick Revision Checklist</div>
+    <div class="qa-a">
+      ✅ What is Gen AI vs Traditional ML<br>
+      ✅ Transformer architecture — self-attention, why parallel<br>
+      ✅ LLM basics — tokens, embeddings, next-token prediction<br>
+      ✅ Prompt engineering — zero/few shot, chain-of-thought<br>
+      ✅ RAG — what, why, components, when to use vs fine-tuning<br>
+      ✅ Hallucination — what causes it, how to reduce<br>
+      ✅ Vector databases — what they store, similarity search<br>
+      ✅ Temperature — what it controls<br>
+      ✅ Fine-tuning vs RAG trade-offs<br>
+      ✅ Practical application — be ready to describe a project using Gen AI
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num num-purple">⚡</span> Day-Before Checklist</div>
+    <div class="qa-a">
+      ☐ Test your internet, camera, microphone<br>
+      ☐ Have a clean, quiet, well-lit room<br>
+      ☐ Keep water and a notepad ready<br>
+      ☐ Review your 8-10 STAR stories — practice saying them out loud<br>
+      ☐ Quick run through the Top 20 LeetCode list — pattern recall, not re-solving<br>
+      ☐ Re-read Amazon's 16 Leadership Principles once<br>
+      ☐ Sleep well — a fresh mind beats 2 extra hours of cramming
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tabs').offsetTop, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
